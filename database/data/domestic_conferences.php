@@ -1,0 +1,142 @@
+<?php
+
+return [
+    [
+        'title' => 'A Socio-technical Transition Analysis of AI-convergence Technology: Utilizing News Reports and Academic Paper',
+        'authors' => 'Hwang, Y., Hwang, J., & Lee., J.',
+        'year' => 2024,
+        'venue' => 'Korea Society of Innovation Conference 2024',
+    ],
+    [
+        'title' => 'Heterophily effects on industrial innovation leadership changes in autonomous vehicle industry',
+        'authors' => 'Chun, Y., & Hwang, J.',
+        'year' => 2019,
+        'venue' => 'Center for Economic Catch-up',
+    ],
+    [
+        'title' => 'Characteristics and Strategies of Information Dissemination in Social Network Service',
+        'authors' => 'Cha, H., Hwang, J., & Kim, S.',
+        'year' => 2017,
+        'venue' => '2017 Spring the Korean Association for Information Society Conference',
+    ],
+    [
+        'title' => 'A New Analytic Framework for Media Consumer and Role of Power User in Trans-media Environment: In Perspective of Information, Time, Space',
+        'authors' => 'Hong, A., Lee, C., Na, C., & Hwang, J.',
+        'year' => 2014,
+        'venue' => 'The 2nd Korea Media Panel Conference',
+    ],
+    [
+        'title' => 'Study on Organizational Creativity Enhancement through Business Activity Improvement: Focused on Leadership, Diversity, Education Activity',
+        'authors' => 'Yoon, Y., & Hwang, J.',
+        'year' => 2014,
+        'venue' => '5th Human Capital Corporate Panel Conference',
+    ],
+    [
+        'title' => 'The Effect of Integration on the Change of Technological Structure: Based on the German Reunification',
+        'authors' => 'Jung, S., Kim, E., Kim, K., & Hwang, J.',
+        'year' => 2014,
+        'venue' => '49th Korea Society for Innovation Management & Economics Conference(2008 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'A Study on the Personal Activity for Social Media Marketing: Focusing on SNS',
+        'authors' => 'Kim, S., Hwang, J., & Son, E.',
+        'year' => 2014,
+        'venue' => '2014 Fall Korea Society of IT Services Conference',
+    ],
+    [
+        'title' => 'Consumer Behavior Analysis of Contents Purchasing Factors in Smart Media Environment',
+        'authors' => 'Hong, A., Lee, C., & Hwang, J.',
+        'year' => 2013,
+        'venue' => 'The 1st Korea Media Panel Conference',
+    ],
+    [
+        'title' => 'Analysis of Two-Sided Market Effect on Korea’s Internet Portal Market',
+        'authors' => 'Choi, D., & Hwang, J.',
+        'year' => 2008,
+        'venue' => '2008 Korea’s Allied Economic Associations Annual Meeting',
+    ],
+    [
+        'title' => 'Analysis of Productivity and Technological Efficiency if Broadcasting Industry',
+        'authors' => 'Hong, A., & Hwang, J.',
+        'year' => 2008,
+        'venue' => 'Korea Productivity Association Conference',
+    ],
+    [
+        'title' => 'Analysis of Illegal File Sharing and DRM in Online Music Market',
+        'authors' => 'Choi, D., Hwang, J., Kim, Y., & Lee, J.',
+        'year' => 2008,
+        'venue' => '49th Korea Society for Innovation Management & Economics Conference(2008 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'Simulation Analysis on the Competitive Factors of the IPTV Service under Network Neutrality',
+        'authors' => 'Hwang, J., Lee, D., & Yeo, S.',
+        'year' => 2007,
+        'venue' => '2007 Korea Association for Telecommunications Policies Conference',
+    ],
+    [
+        'title' => 'Regulation System in Digital Convergence Age: Focused on Technological Innovation Strategy of ICT Industry in Perspective of Layer Model',
+        'authors' => 'Hwang, J.',
+        'year' => 2006,
+        'venue' => 'The Korean Sociological Association Conference',
+    ],
+    [
+        'title' => 'Competition Forecasting and Optimal Competition Policy in Convergence Market of Telecommunication and Broadcasting: Focusing on the IPTV Case in Korea',
+        'authors' => 'Hwang, J., Choi, D., & Ko, D.',
+        'year' => 2006,
+        'venue' => '28th Korea Society for Innovation Management & Economics Conference(2006 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'Media Platform Competition under Communication-Broadcasting Convergence Environment in Perspective of Two-Sided Market',
+        'authors' => 'Hwang, J., Kim, J., & Jang, T.',
+        'year' => 2006,
+        'venue' => '28th Korea Society for Innovation Management & Economics Conference(2006 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'Technology Innovation Policy Framework for IT Industry in Convergence Age',
+        'authors' => 'Hwang, J., & Kim, S.',
+        'year' => 2005,
+        'venue' => '2005 Fall the Korean Association for Information Society Conference',
+    ],
+    [
+        'title' => 'Impact of Communication-Broadcasting Convergence and Our Choice',
+        'authors' => 'Hwang, J., & Kim, S.',
+        'year' => 2005,
+        'venue' => 'Korea IT Leaders Forum',
+    ],
+    [
+        'title' => 'A Study on Personalization Service Utilizing Recommender System',
+        'authors' => 'Lee, C., & Hwang, J.',
+        'year' => 2005,
+        'venue' => 'Korea Association for Telecommunications Policies Seminar(2005 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'Research on the Convergence Layered Technology Policy Model: A Game-Theoretic Study Focused on Home Networking Middleware Industry',
+        'authors' => 'Hwang, J. & Park, J.',
+        'year' => 2005,
+        'venue' => 'Korea Association for Telecommunications Policies Seminar(2005 Korea’s Allied Economic Associations Annual Meeting)',
+    ],
+    [
+        'title' => 'Cost Modelling and Analysis of Identity Management System under Ubiquitous Environment',
+        'authors' => 'Hwang, J., & Seo, D.',
+        'year' => 2004,
+        'venue' => 'The Korean Association for Information Society Conference',
+    ],
+    [
+        'title' => 'Studies on ICT Industries\' Practical Use for Total Service Industry Development in Korea',
+        'authors' => 'Lee, J., Hwang, J., & Seo, I.',
+        'year' => 2004,
+        'venue' => '2004 Fall Korea Technology Innovation Society Conference',
+    ],
+    [
+        'title' => 'Research on Policy far commercialization of resource transaction based on Grid-Economy',
+        'authors' => 'Hwang, J., Pyo, K., & Lee, C.',
+        'year' => 2004,
+        'venue' => '2004 Fall Korea Technology Innovation Society Conference',
+    ],
+    [
+        'title' => 'A Study on Modeling Tariff and Market Structure of BcN based Mobile Communication Services',
+        'authors' => 'Hwang, J., & Kim, J.',
+        'year' => 2004,
+        'venue' => '2004 Korea Association for Telecommunications Policies Conference',
+    ],
+];
