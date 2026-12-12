@@ -1,11 +1,4 @@
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const desktop = window.matchMedia('(min-width: 1024px)').matches;
 
 /* ------------------------------------------------------------------ */
 /* Theme                                                               */
@@ -123,90 +116,103 @@ function initNavigation() {
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function initMotion() {
-    if (prefersReducedMotion) {
+    document.documentElement.classList.add('gsap');
+
+    if (! reduceMotion) {
+        initHeroMotion();
+        initParallax();
+    }
+
+    initReveals();
+    initCounters();
+
+    // Fallback: if something below fails, never leave visible content hidden.
+    window.setTimeout(() => {
+        document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.classList.add('is-revealed');
+            }
+        });
+    }, 2500);
+}
+
+function initHeroMotion() {
+    const hero = document.querySelector('[data-hero]');
+
+    if (!hero) {
         return;
     }
 
-    document.documentElement.classList.add('gsap');
+    const timeline = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.8 } });
 
-    const safety = window.setTimeout(() => {
-        document.querySelectorAll('[data-reveal]').forEach((el) => {
-            el.style.opacity = '1';
-            el.style.clipPath = 'none';
-        });
+    const nav = document.querySelector('.site-nav__inner');
+    const media = hero.querySelector('[data-hero-media]');
+    const name = hero.querySelector('[data-hero-name]');
+    const lines = hero.querySelectorAll('[data-hero-line]');
+    const meta = hero.querySelectorAll('[data-hero-meta]');
+    const cells = hero.querySelectorAll('[data-hero-cell]');
 
-        document.querySelectorAll('[data-hero-media], [data-hero-name], [data-hero-line]').forEach((el) => {
-            el.style.opacity = '1';
-            el.style.clipPath = 'none';
-        });
-    }, 3000);
-
-    const hero = document.querySelector('[data-hero]');
-
-    if (hero) {
-        const timeline = gsap.timeline({
-            defaults: { ease: 'power3.out', duration: 0.8 },
-            onComplete: () => window.clearTimeout(safety),
-        });
-
-        const nav = document.querySelector('.site-nav__inner');
-        const media = hero.querySelector('[data-hero-media]');
-        const name = hero.querySelector('[data-hero-name]');
-        const lines = hero.querySelectorAll('[data-hero-line]');
-        const meta = hero.querySelectorAll('[data-hero-meta]');
-        const cells = hero.querySelectorAll('[data-hero-cell]');
-
-        if (nav) {
-            timeline.from(nav, { y: -14, opacity: 0, duration: 0.55 }, 0);
-        }
-
-        if (media) {
-            timeline.fromTo(
-                media,
-                { clipPath: 'inset(0 0 100% 0)' },
-                { clipPath: 'inset(0 0 0% 0)', duration: 0.95 },
-                0.12,
-            );
-        }
-
-        if (lines.length) {
-            timeline.fromTo(
-                lines,
-                { clipPath: 'inset(0 0 105% 0)', yPercent: 28 },
-                {
-                    clipPath: 'inset(0 0 -8% 0)',
-                    yPercent: 0,
-                    duration: 0.95,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                },
-                0.22,
-            );
-        } else if (name) {
-            timeline.fromTo(
-                name,
-                { clipPath: 'inset(0 0 105% 0)', y: 10 },
-                { clipPath: 'inset(0 0 -5% 0)', y: 0, duration: 0.9 },
-                0.22,
-            );
-        }
-
-        if (meta.length) {
-            timeline.from(meta, { y: 14, opacity: 0, stagger: 0.08, duration: 0.6 }, 0.5);
-        }
-
-        if (cells.length) {
-            timeline.from(cells, { y: 22, opacity: 0, stagger: 0.08, duration: 0.7 }, 0.6);
-        }
+    if (nav) {
+        timeline.from(nav, { y: -14, opacity: 0, duration: 0.55 }, 0);
     }
 
-    const revealElements = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (media) {
+        timeline.fromTo(
+            media,
+            { clipPath: 'inset(0 0 100% 0)' },
+            { clipPath: 'inset(0 0 0% 0)', duration: 0.95 },
+            0.12,
+        );
+    }
+
+    if (lines.length) {
+        timeline.fromTo(
+            lines,
+            { clipPath: 'inset(0 0 105% 0)', yPercent: 28 },
+            {
+                clipPath: 'inset(0 0 -8% 0)',
+                yPercent: 0,
+                duration: 0.95,
+                stagger: 0.1,
+                ease: 'power3.out',
+            },
+            0.22,
+        );
+    } else if (name) {
+        timeline.fromTo(
+            name,
+            { clipPath: 'inset(0 0 105% 0)', y: 10 },
+            { clipPath: 'inset(0 0 -5% 0)', y: 0, duration: 0.9 },
+            0.22,
+        );
+    }
+
+    if (meta.length) {
+        timeline.from(meta, { y: 14, opacity: 0, stagger: 0.08, duration: 0.6 }, 0.5);
+    }
+
+    if (cells.length) {
+        timeline.from(cells, { y: 22, opacity: 0, stagger: 0.08, duration: 0.7 }, 0.6);
+    }
+}
+
+function initReveals() {
+    const elements = Array.from(document.querySelectorAll('[data-reveal]'))
+        .filter((el) => ! el.closest('[data-hero]'));
+
+    if (! elements.length) {
+        return;
+    }
 
     const siblingIndex = (el) => {
         const parent = el.parentElement;
 
-        if (!parent) {
+        if (! parent) {
             return 0;
         }
 
@@ -215,129 +221,175 @@ function initMotion() {
         return Math.max(0, siblings.indexOf(el));
     };
 
-    revealElements.forEach((el) => {
-        if (el.closest('[data-hero]')) {
-            return;
-        }
-
-        const masked = el.dataset.reveal === 'mask';
+    elements.forEach((el) => {
         const explicitDelay = el.dataset.revealDelay;
         const delay = explicitDelay !== undefined
             ? Number(explicitDelay)
             : Math.min(siblingIndex(el) * 0.06, 0.36);
 
-        gsap.fromTo(
-            el,
-            {
-                opacity: 0,
-                y: masked ? 0 : 20,
-                clipPath: masked ? 'inset(0 0 100% 0)' : 'none',
-            },
-            {
-                opacity: 1,
-                y: 0,
-                clipPath: masked ? 'inset(0 0 -2% 0)' : 'none',
-                duration: 0.75,
-                delay,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 90%',
-                    once: true,
-                },
-            },
-        );
+        if (delay > 0) {
+            el.style.transitionDelay = `${delay}s`;
+        }
     });
 
-    initCounters();
+    const update = () => {
+        const viewport = window.innerHeight;
 
-    if (!desktop || !finePointer) {
-        return;
-    }
+        elements.forEach((el) => {
+            if (el.classList.contains('is-revealed')) {
+                return;
+            }
 
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-        const distance = Number(el.dataset.parallax || 24);
-        const scope = el.closest('[data-parallax-scope]') || el;
-
-        gsap.to(el, {
-            y: distance,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: scope,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.8,
-            },
+            // Reveal when the element reaches the viewport, and also when the
+            // page is jumped past it (scroll restoration, anchors, fast scroll).
+            if (el.getBoundingClientRect().top < viewport * 0.92) {
+                el.classList.add('is-revealed');
+            }
         });
-    });
+    };
 
-    document.querySelectorAll('[data-media-parallax] img').forEach((img) => {
-        gsap.fromTo(
-            img,
-            { yPercent: -6, scale: 1.1 },
-            {
-                yPercent: 6,
-                scale: 1.1,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: img.closest('[data-media-parallax]'),
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 1,
-                },
-            },
-        );
-    });
+    let frame = null;
+
+    const schedule = () => {
+        if (frame !== null) {
+            return;
+        }
+
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            update();
+        });
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
 }
 
-/* ------------------------------------------------------------------ */
-/* Counters                                                            */
-/* ------------------------------------------------------------------ */
-
 function initCounters() {
-    const targets = document.querySelectorAll('[data-count]');
+    const targets = Array.from(document.querySelectorAll('[data-count]'));
 
-    if (!targets.length || prefersReducedMotion) {
+    if (! targets.length) {
         return;
     }
 
     const formatter = new Intl.NumberFormat('en-US');
 
-    targets.forEach((el) => {
-        if (el.dataset.countBound === 'true') {
-            return;
-        }
-
-        el.dataset.countBound = 'true';
-
+    const animate = (el) => {
         const target = Number(el.dataset.count);
 
         if (! Number.isFinite(target) || target <= 0) {
             return;
         }
 
-        const state = { value: 0 };
-        const duration = Number(el.dataset.countDuration || 1.4);
-        const delay = Number(el.dataset.countDelay || 0);
+        const duration = Number(el.dataset.countDuration || 1.2) * 1000;
+        const start = performance.now();
 
-        gsap.to(state, {
-            value: target,
-            duration,
-            delay,
-            ease: 'power2.out',
-            scrollTrigger: {
-                trigger: el,
-                start: 'top 96%',
-                once: true,
-            },
-            onUpdate: () => {
-                el.textContent = formatter.format(Math.round(state.value));
-            },
-            onComplete: () => {
+        const tick = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            el.textContent = formatter.format(Math.round(target * eased));
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
                 el.textContent = formatter.format(target);
-            },
+            }
+        };
+
+        requestAnimationFrame(tick);
+    };
+
+    const update = () => {
+        const viewport = window.innerHeight;
+
+        targets.forEach((el) => {
+            if (el.dataset.countDone === 'true') {
+                return;
+            }
+
+            if (el.getBoundingClientRect().top < viewport * 0.95) {
+                el.dataset.countDone = 'true';
+                animate(el);
+            }
         });
-    });
+    };
+
+    let frame = null;
+
+    const schedule = () => {
+        if (frame !== null) {
+            return;
+        }
+
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            update();
+        });
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+}
+
+function initParallax() {
+    const layers = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+        el,
+        distance: Number(el.dataset.parallax || 24),
+        scope: el.closest('[data-parallax-scope]') || el,
+    }));
+
+    const media = Array.from(document.querySelectorAll('[data-media-parallax] img')).map((img) => ({
+        el: img,
+        scope: img.closest('[data-media-parallax]'),
+    }));
+
+    if (! layers.length && ! media.length) {
+        return;
+    }
+
+    if (! media.every(({ scope }) => scope)) {
+        return;
+    }
+
+    const update = () => {
+        const viewport = window.innerHeight;
+
+        layers.forEach(({ el, distance, scope }) => {
+            const rect = scope.getBoundingClientRect();
+            const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+
+            el.style.transform = `translate3d(0, ${((progress - 0.5) * 2 * distance).toFixed(2)}px, 0)`;
+        });
+
+        media.forEach(({ el, scope }) => {
+            const rect = scope.getBoundingClientRect();
+            const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+
+            el.style.transform = `translate3d(0, ${((progress - 0.5) * 12).toFixed(2)}%, 0) scale(1.1)`;
+        });
+    };
+
+    let frame = null;
+
+    const schedule = () => {
+        if (frame !== null) {
+            return;
+        }
+
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            update();
+        });
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', update);
 }
 
 /* ------------------------------------------------------------------ */

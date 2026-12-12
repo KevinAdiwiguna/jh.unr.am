@@ -13,6 +13,10 @@
                         <span class="hero-line" data-hero-line>JunSeok</span>
                         <span class="hero-line" data-hero-line>Ioseph Hwang</span>
                     </h1>
+
+                    <p class="mt-5 max-w-md text-[0.95rem] leading-relaxed text-slate" data-hero-meta>
+                        Adjunct Professor at University of Mataram
+                    </p>
                 </div>
 
                 <div class="mt-10">

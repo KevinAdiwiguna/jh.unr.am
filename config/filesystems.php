@@ -40,7 +40,18 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            /*
+             * Shared hosting (cPanel) cannot always create the public/storage
+             * symlink. When that path is a real directory we store uploads
+             * there directly so /storage/... works without a symlink.
+             */
+            'root' => (static function (): string {
+                $publicStorage = public_path('storage');
+
+                return is_dir($publicStorage) && ! is_link($publicStorage)
+                    ? $publicStorage
+                    : storage_path('app/public');
+            })(),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,

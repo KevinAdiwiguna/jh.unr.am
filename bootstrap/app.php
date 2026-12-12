@@ -6,7 +6,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
@@ -25,3 +25,28 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
     })->create();
+
+/*
+|--------------------------------------------------------------------------
+| Public directory outside the application folder
+|--------------------------------------------------------------------------
+|
+| On shared hosting (cPanel) the application lives in /home/user/app while
+| only the public files sit in public_html. The web server documents that
+| folder, so point Laravel's public path there for Vite assets, uploaded
+| media, and public_path() helpers.
+|
+*/
+if (! $app->runningInConsole()) {
+    $documentRoot = $_SERVER['DOCUMENT_ROOT'] ?? dirname($_SERVER['SCRIPT_FILENAME'] ?? __FILE__);
+
+    if (
+        $documentRoot !== ''
+        && is_file($documentRoot.'/index.php')
+        && realpath($documentRoot) !== realpath($app->basePath())
+    ) {
+        $app->usePublicPath($documentRoot);
+    }
+}
+
+return $app;
